@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main>
+    <section class="products">
+        {% for product in products %}
+            <div class="product-card">
+                <img src={{ product.productImage }} alt={{product.productName}}>
+                <h3>{{ product.productName }}</h3>
+                <p>${{ product.productPrice }}</p>
+                <p>{{product.productDescription}}</p>
+                {% for size in product.productSizes %}
+                    <span class="product-size">{{ size.productSize }}</span>
+                {% endfor %}<br/><br/>
+                <div class="add-to-cart btn">
+                    <form action="/add_to_cart/{{ product.productId }}" method="POST">
+                        <button type="submit" class="action-button">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </section>
+</main>
+
+{% endblock %}

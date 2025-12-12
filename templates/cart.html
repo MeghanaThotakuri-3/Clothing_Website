@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section>
+    <h2 class="center-text">Shopping Bag</h2>
+    {% if cartItems|length == 0 %}
+    <div class="no-items-container">
+       <img src="./static/assets/no-items.png" alt="No items found" />
+        <p class="center-text no-items">No Items Found</p>
+    </div>
+    {% else %}
+    <p class="center-text"><span class="text-color">{{cartItems|length}} items </span> in your bag</p>
+        <div class="cart-container">
+            {% for item in cartItems %}
+                <div class="cart-items">
+                    <img src={{item.product.productImage}} alt={{item.productName}}/>
+                    <p>{{item.product.productName}}</p>
+                    <p>{{item.product.productPrice}}</p>
+                    <div class="quant-buttons">
+                        <form action="/update_quantity/{{ item.product.productId }}/decrease" method="POST" >
+                            <button class="qty-btn">-</button>
+                        </form>
+                        <p>{{ item.quantity }}</p>
+                        <form action="/update_quantity/{{ item.product.productId }}/increase" method="POST">
+                            <button class="qty-btn">+</button>
+                        </form>
+                    </div>
+                     <div class="total-price">
+                         <p class="text-color"><strong>${{ "%.2f" | format(item.product.productPrice * item.quantity) }}</strong></p>
+                     </div>
+                </div>
+            {% endfor %}
+            <div class="cart-total">
+                <h3 class="text-color">Cart Total : $ {{cartTotal}} </h3>
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

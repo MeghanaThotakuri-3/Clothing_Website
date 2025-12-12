@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header>
+        <h2 class="center-text">Add New Product</h2>
+    </header>
+
+    <div class="container">
+        <form method="POST">
+            <div class="margin-bt">
+                <label class="form-label">Product Name</label>
+                <input type="text" name="name" placeholder="Classic T-Shirt" required/>
+            </div>
+             <div class="margin-bt">
+                <label class="form-label">Product Description</label>
+                <textarea name="description" required></textarea>
+            </div>
+            <div class="margin-bt">
+                <label class="form-label">Image URL</label>
+                <input type="text"  name="imageUrl" required/>
+            </div>
+            <div class="margin-bt">
+                 <label class="form-label">Price</label>
+                 <input type="number" name="price"  required/>
+            </div>
+            <div class="margin-bt">
+                <label class="form-label" >Available Sizes</label>
+                <div class="sizes-container">
+                    <div>
+                        <input type="checkbox" name="sizes" value="XS"> XS
+                    </div>
+                    <div>
+                        <input type="checkbox" name="sizes" value="S"> S
+                    </div>
+                    <div>
+                        <input type="checkbox" name="sizes" value="M"> M
+                    </div>
+                    <div>
+                        <input type="checkbox" name="sizes" value="L"> L
+                    </div>
+                    <div>
+                        <input type="checkbox" name="sizes" value="XL"> XL
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="action-button">Add Product</button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container sign-up">
+  <form action="/signup" method="POST">
+    <div class="margin-bt">
+      <label class="form-label">Email</label>
+      <input name="mail"
+           type="email"
+           pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+           title="Enter a valid email address"
+           placeholder="Enter your email"
+           required/>
+    </div>
+    <div class="margin-bt">
+      <label class="form-label">Password</label>
+      <input name="password" type="password" required/>
+    </div>
+    <div class="margin-bt">
+      <label class="form-label">Confirm Password</label>
+      <input name="confirmPassword" type="password" required/>
+    </div>
+     {% if error %}
+            <p style="color:red;">{{ error }}</p>
+     {% endif %}
+    <button type="submit" class="action-button margin-bt">Sign Up</button>
+    <div class="login-link">
+            Already have an account? <a href="/login">Login</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main>
+    <div class="add-btn">
+        <a href="/product/add-product"><button> <i class="fa-solid fa-circle-plus"></i>  Add New Product</button></a>
+    </div>
+    <section class="products">
+        {% for product in products %}
+            <div class="product-card">
+                <img src={{ product.productImage }} alt={{product.productName}}>
+                <h3>{{ product.productName }}</h3>
+                <p>${{ product.productPrice }}</p>
+                <p>{{product.productDescription}}</p>
+                {% for size in product.productSizes %}
+                    <span class="product-size">{{ size.productSize }}</span>
+                {% endfor %}<br/><br/>
+                <div class="actions-container">
+                    <a href="/product/edit/{{product.productId}}"><i class="fa-solid fa-pen-to-square"></i></a>
+                    <a href="/product/delete/{{product.productId}}"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            </div>
+        {% endfor %}
+    </section>
+</main>
+
+{% endblock %}

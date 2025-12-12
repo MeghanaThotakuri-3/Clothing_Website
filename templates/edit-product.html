@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header>
+    <h2 class="center-text">Edit Product</h2>
+</header>
+
+<div class="container">
+    <form method="POST">
+        <h3>Product Information</h3>
+        <hr>
+        <div class="margin-bt">
+            <label class="form-label">Product Name</label>
+            <input type="text" name="name" value="{{product.productName}}" required/>
+        </div>
+        <div class="margin-bt">
+            <label class="form-label">Product Description</label>
+            <textarea name="description" required>{{product.productDescription}}</textarea>
+        </div>
+        <div class="margin-bt">
+            <label class="form-label">Image URL</label>
+            <input type="text"  name="imageUrl" value="{{product.productImage}}" required/>
+        </div>
+        <div class="margin-bt">
+            <label class="form-label">Price</label>
+            <input type="number" name="price" value="{{product.productPrice}}" required/>
+        </div>
+        <div class="flex margin-bt">
+            <label class="form-label">Available Sizes</label>
+            {% set allSizes = ['XS', 'S', 'M', 'L', 'XL'] %}
+            {% for size in allSizes %}
+            <label class="size-pill">
+                <input type="checkbox" name="sizes" value="{{ size }}"
+                {% if size in product.productSizes|map(attribute='productSize')|list %} checked {% endif %}>
+                <span>{{ size }}</span>
+            </label>
+            {% endfor %}
+        </div>
+        <button type="submit" class="action-button">Edit</button>
+    </form>
+</div>
+
+{%endblock%}
